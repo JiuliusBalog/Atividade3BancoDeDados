@@ -46,10 +46,10 @@ CREATE TABLE Categoria(
 	Categoria varchar(10),
 	Valor_Hora decimal(4, 2)
 	PRIMARY KEY(ID),
-	CONSTRAINT chk_Categoria_ValorHora CHECK(Categoria = 'Estagi·rio' AND Valor_Hora >= 15.00 OR
-	Categoria = 'NÌvel 1' AND Valor_Hora >= 25.00 OR 
-	Categoria = 'NÌvel 2' AND Valor_Hora >= 35.00 OR
-	Categoria = 'NÌvel 3' AND Valor_Hora >= 50.00)
+	CONSTRAINT chk_Categoria_ValorHora CHECK(Categoria = 'Estagi√°rio' AND Valor_Hora >= 15.00 OR
+	Categoria = 'N√≠vel 1' AND Valor_Hora >= 25.00 OR 
+	Categoria = 'N√≠vel 2' AND Valor_Hora >= 35.00 OR
+	Categoria = 'N√≠vel 3' AND Valor_Hora >= 50.00)
 )
 GO
 CREATE TABLE Funcionario(
@@ -81,10 +81,10 @@ CREATE TABLE Reparo(
 )
 GO
 INSERT INTO categoria(Categoria, Valor_Hora) VALUES
-('Estagi·rio', 20.00),
-('NÌvel 1', 30.00),
-('NÌvel 2', 40.00),
-('NÌvel 3', 80.00)
+('Estagi√°rio', 20.00),
+('N√≠vel 1', 30.00),
+('N√≠vel 2', 40.00),
+('N√≠vel 3', 80.00)
 GO
 INSERT INTO cliente (nome, logradouro, numero, cep, complemento) VALUES
 ('Fulano de Tal', 'R. ABC', 78, '00000001', 'Casa'),
@@ -103,6 +103,8 @@ SELECT * FROM Categoria
 SELECT * FROM cliente
 SELECT * FROM veiculo
 
+-- Disclaimer: Esse exerc√≠cio √© para treinamento de Selects, o c√≥digo acima √© uma amostra criada pelo meu professor, tudo que eu fiz basicamente foi um conjunto de Selects Simples e um Insert de uma tabela vazia
+	
 INSERT INTO Funcionario VALUES
 ('Bob Page', 'Washington DC', 12, '75938275', 'A', 4),
 ('JC Denton', 'NYC', 04, '85647310', 'A', 1),
@@ -111,9 +113,9 @@ INSERT INTO Funcionario VALUES
 
 /*
 Consultar:
-1. O valor da hora de um estagi·rio
+1. O valor da hora de um estagi√°rio
 2. Nome e valor das Categorias que ganham menos de 35.00 em ordem crescente de valor
-3. Placa, marca, modelo e ano de fabricaÁ„o dos carros cadastrados que foram fabricados entre 2000 e 2010 em ordem crescente de marca e modelo
+3. Placa, marca, modelo e ano de fabrica√ß√£o dos carros cadastrados que foram fabricados entre 2000 e 2010 em ordem crescente de marca e modelo
 4. Placa, marca, modelo e cor dos carros cadastrados adquiridos depois de 2014 em ordem descrescente de ano
 5. Placa, marca, modelo, cor dos carros do cliente 3401 em ordem descrescente de placa
 */
@@ -146,5 +148,6 @@ ORDER BY Ano_Fabricacao DESC
 SELECT Placa, Marca, Modelo, Cor FROM Veiculo
 WHERE ClienteID = 3401
 ORDER BY Placa DESC
+
 
 
